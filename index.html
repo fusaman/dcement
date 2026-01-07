@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCEMENT | Mobiliario Escultórico</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dc-black': '#121212',
+                        'dc-stone': '#a8a29e',
+                        'dc-sand': '#f5f5f0',
+                        'dc-accent': '#c5a059',
+                    },
+                    fontFamily: {
+                        'sans': ['Montserrat', 'sans-serif'],
+                        'serif': ['Cormorant Garamond', 'serif'],
+                    },
+                    backgroundImage: {
+                        'texture': "url('https://www.transparenttextures.com/patterns/concrete-wall.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        
+        /* Efecto Hover en Productos */
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+        .product-card:hover .btn-quick-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación suave carrito */
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-bounce-short { animation: bounce-short 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="font-sans text-dc-black bg-white selection:bg-dc-stone selection:text-white">
+
+    <!-- Toast Notificación -->
+    <div id="toast" class="fixed top-24 right-5 bg-white border border-gray-100 shadow-2xl px-6 py-4 transform translate-x-full transition-transform duration-300 z-50 flex items-center gap-4 min-w-[300px]">
+        <img id="toast-img" src="" class="w-12 h-12 object-cover rounded-sm bg-gray-200">
+        <div>
+            <h4 class="font-serif font-bold text-lg leading-none">Añadido al carrito</h4>
+            <p id="toast-text" class="text-xs text-gray-500 mt-1">Mesa de Centro Block</p>
+        </div>
+        <button onclick="closeToast()" class="ml-auto text-gray-400 hover:text-black"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            
+            <!-- Menú Izquierda -->
+            <div class="hidden md:flex space-x-8 text-xs font-semibold tracking-widest uppercase">
+                <a href="#shop" class="hover:text-dc-accent transition">Colección</a>
+                <a href="#atelier" class="hover:text-dc-accent transition">Atelier</a>
+            </div>
+
+            <!-- Logo Centro -->
+            <a href="#" class="text-3xl font-serif font-bold tracking-widest text-dc-black absolute left-1/2 transform -translate-x-1/2">
+                DCEMENT
+            </a>
+
+            <!-- Iconos Derecha -->
+            <div class="flex items-center space-x-6">
+                <a href="#" class="text-dc-black hover:text-dc-accent transition"><i class="fas fa-search"></i></a>
+                <a href="#" class="text-dc-black hover:text-dc-accent transition relative group">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-dc-black text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full opacity-0 transition-opacity">0</span>
+                </a>
+                <button class="md:hidden text-lg"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full overflow-hidden">
+        <!-- Imagen Fondo -->
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale brightness-110" alt="Sala Minimalista">
+        
+        <div class="absolute inset-0 bg-black/10"></div>
+
+        <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+            <span class="text-white text-xs font-bold tracking-[0.3em] uppercase mb-4 drop-shadow-md">Nueva Colección 2026</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-8 drop-shadow-lg">
+                Arte en <br> <span class="italic font-light">Concreto</span>
+            </h1>
+            <a href="#shop" class="bg-white text-dc-black px-10 py-4 text-xs font-bold tracking-widest uppercase hover:bg-dc-black hover:text-white transition duration-300">
+                Ver Piezas
+            </a>
+        </div>
+    </section>
+
+    <!-- Categorías Destacadas -->
+    <section class="py-24 bg-dc-sand/30">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Cat 1 -->
+                <div class="relative h-96 group overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1532372320572-cda25653a26d?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Mesas">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="text-2xl font-serif italic">Mesas de Centro</h3>
+                        <span class="text-xs uppercase tracking-widest underline decoration-transparent group-hover:decoration-white transition-all">Explorar</span>
+                    </div>
+                </div>
+                <!-- Cat 2 -->
+                <div class="relative h-96 group overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Comedor">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="text-2xl font-serif italic">Comedor</h3>
+                        <span class="text-xs uppercase tracking-widest underline decoration-transparent group-hover:decoration-white transition-all">Explorar</span>
+                    </div>
+                </div>
+                <!-- Cat 3 -->
+                <div class="relative h-96 group overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1620626012053-1c1ad8073531?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Decor">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="text-2xl font-serif italic">Decoración</h3>
+                        <span class="text-xs uppercase tracking-widest underline decoration-transparent group-hover:decoration-white transition-all">Explorar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Grid -->
+    <section id="shop" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif mb-4">Piezas Icónicas</h2>
+                <div class="w-12 h-0.5 bg-dc-black mx-auto"></div>
+                <p class="text-gray-500 mt-4 text-sm max-w-md mx-auto">Hechas a mano. Cada grieta y textura cuenta una historia única.</p>
+            </div>
+
+            <!-- Filtros Simples -->
+            <div class="flex justify-center gap-8 mb-12 text-sm uppercase tracking-wider text-gray-400">
+                <button class="text-dc-black font-bold border-b-2 border-dc-black pb-1">Todo</button>
+                <button class="hover:text-dc-black transition">Mesas</button>
+                <button class="hover:text-dc-black transition">Sillas</button>
+                <button class="hover:text-dc-black transition">Iluminación</button>
+            </div>
+
+            <!-- Grid Productos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+                
+                <!-- Producto 1 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop" class="product-img w-full h-full object-cover transition duration-500" alt="Mesa Block">
+                        <button onclick="addToCart('Mesa Auxiliar Block', 450, 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop')" class="btn-quick-view absolute bottom-0 left-0 w-full bg-dc-black text-white py-3 text-xs uppercase tracking-widest font-bold opacity-0 transform translate-y-full transition-all duration-300 hover:bg-dc-accent">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-sm uppercase tracking-wide">Mesa Block</h3>
+                            <p class="text-xs text-gray-500 mt-1">Gris Cemento</p>
+                        </div>
+                        <span class="font-serif text-lg italic">450€</span>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?q=80&w=800&auto=format&fit=crop" class="product-img w-full h-full object-cover transition duration-500" alt="Mesa Comedor Monolith">
+                        <span class="absolute top-4 left-4 bg-white text-dc-black text-[10px] font-bold px-2 py-1 uppercase tracking-wider">Best Seller</span>
+                        <button onclick="addToCart('Mesa Comedor Monolith', 1200, 'https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?q=80&w=800&auto=format&fit=crop')" class="btn-quick-view absolute bottom-0 left-0 w-full bg-dc-black text-white py-3 text-xs uppercase tracking-widest font-bold opacity-0 transform translate-y-full transition-all duration-300 hover:bg-dc-accent">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-sm uppercase tracking-wide">Monolith</h3>
+                            <p class="text-xs text-gray-500 mt-1">Comedor 8 pax</p>
+                        </div>
+                        <span class="font-serif text-lg italic">1.200€</span>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=800&auto=format&fit=crop" class="product-img w-full h-full object-cover transition duration-500" alt="Lámpara Concrete">
+                        <button onclick="addToCart('Lámpara Pendant', 180, 'https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=800&auto=format&fit=crop')" class="btn-quick-view absolute bottom-0 left-0 w-full bg-dc-black text-white py-3 text-xs uppercase tracking-widest font-bold opacity-0 transform translate-y-full transition-all duration-300 hover:bg-dc-accent">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-sm uppercase tracking-wide">Lámpara Pendant</h3>
+                            <p class="text-xs text-gray-500 mt-1">Acabado Rugoso</p>
+                        </div>
+                        <span class="font-serif text-lg italic">180€</span>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=800&auto=format&fit=crop" class="product-img w-full h-full object-cover transition duration-500" alt="Consola Hall">
+                        <button onclick="addToCart('Consola Minimal', 650, 'https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=800&auto=format&fit=crop')" class="btn-quick-view absolute bottom-0 left-0 w-full bg-dc-black text-white py-3 text-xs uppercase tracking-widest font-bold opacity-0 transform translate-y-full transition-all duration-300 hover:bg-dc-accent">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-sm uppercase tracking-wide">Consola Minimal</h3>
+                            <p class="text-xs text-gray-500 mt-1">Entrada</p>
+                        </div>
+                        <span class="font-serif text-lg italic">650€</span>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-16">
+                <a href="#" class="inline-block border-b border-black pb-1 text-sm uppercase tracking-widest hover:text-dc-accent hover:border-dc-accent transition">Ver Todo el Catálogo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atelier / Sobre Nosotros -->
+    <section id="atelier" class="py-24 bg-dc-black text-white relative">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/concrete-wall.png')]"></div>
+        <div class="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1597423244036-ef5020e83f3c?q=80&w=800&auto=format&fit=crop" class="w-full grayscale shadow-2xl" alt="Taller">
+            </div>
+            <div class="md:w-1/2">
+                <h4 class="text-dc-accent text-xs font-bold uppercase tracking-[0.2em] mb-4">El Atelier</h4>
+                <h2 class="text-4xl md:text-5xl font-serif mb-6 leading-tight">Imperfección <br>Perfecta</h2>
+                <p class="text-gray-400 font-light mb-8 leading-relaxed">
+                    No producimos en masa. Cada pieza de DCEMENT es vertida, lijada y sellada a mano en nuestro taller. El microcemento no es solo un material, es una declaración de intenciones: la belleza reside en lo duradero, lo crudo y lo auténtico.
+                </p>
+                <div class="flex gap-8">
+                    <div>
+                        <span class="block text-3xl font-serif text-white">100%</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-widest">Artesanal</span>
+                    </div>
+                    <div>
+                        <span class="block text-3xl font-serif text-white">20a</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-widest">Garantía</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Simple -->
+    <footer class="bg-white border-t border-gray-100 py-16 text-center md:text-left">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-1">
+                <a href="#" class="text-2xl font-serif font-bold tracking-widest text-dc-black">DCEMENT</a>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Mobiliario de autor en microcemento para espacios contemporáneos.</p>
+            </div>
+            
+            <div>
+                <h5 class="font-bold text-xs uppercase tracking-widest mb-6">Comprar</h5>
+                <ul class="space-y-3 text-sm text-gray-500">
+                    <li><a href="#" class="hover:text-black">Novedades</a></li>
+                    <li><a href="#" class="hover:text-black">Mesas</a></li>
+                    <li><a href="#" class="hover:text-black">Iluminación</a></li>
+                    <li><a href="#" class="hover:text-black">Outlet</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-bold text-xs uppercase tracking-widest mb-6">Ayuda</h5>
+                <ul class="space-y-3 text-sm text-gray-500">
+                    <li><a href="#" class="hover:text-black">Envíos y Devoluciones</a></li>
+                    <li><a href="#" class="hover:text-black">Cuidado del producto</a></li>
+                    <li><a href="#" class="hover:text-black">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-bold text-xs uppercase tracking-widest mb-6">Newsletter</h5>
+                <div class="flex border-b border-gray-300 pb-2">
+                    <input type="email" placeholder="Email" class="w-full outline-none text-sm bg-transparent">
+                    <button class="text-xs font-bold uppercase hover:text-dc-accent">Unirse</button>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+            <p>&copy; 2026 DCEMENT Store.</p>
+            <div class="flex space-x-4 mt-4 md:mt-0 text-lg">
+                <a href="#" class="hover:text-black"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-black"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Carrito Simple -->
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName, price, imgUrl) {
+            // Actualizar contador
+            cartCount++;
+            const counter = document.getElementById('cart-count');
+            counter.innerText = cartCount;
+            counter.classList.remove('opacity-0');
+            
+            // Animación rebote
+            counter.classList.remove('animate-bounce-short');
+            void counter.offsetWidth; // trigger reflow
+            counter.classList.add('animate-bounce-short');
+
+            // Mostrar Toast
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            const toastImg = document.getElementById('toast-img');
+
+            toastText.innerText = productName + " - " + price + "€";
+            toastImg.src = imgUrl;
+            
+            toast.classList.remove('translate-x-full');
+            
+            // Ocultar automáticamente
+            setTimeout(() => {
+                closeToast();
+            }, 3000);
+        }
+
+        function closeToast() {
+            document.getElementById('toast').classList.add('translate-x-full');
+        }
+    </script>
+</body>
+</html>
